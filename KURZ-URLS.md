@@ -41,6 +41,7 @@ Daraus folgt:
 | `freiweitmitnihat.com/p` | `p.html` | `paypal.me/nhtbckl` | 15.09.2026 | **P**ayPal, Kanal unterstützen (Support-Einblendung) |
 | `freiweitmitnihat.com/s` | `s.html` | `buymeacoffee.com/freiweitmitnihat` | 15.09.2026 | **S**upport per Buy Me a Coffee (Support-Einblendung) |
 | `freiweitmitnihat.com/a` | `a.html` | `/immobilien-anfrage?via=qr` | 25.11.2026 | Immobilien-**A**nfrage, Suchprofil zum Antippen (Vorqualifizierung, erstmals im Video Pattaya Michael Northshore) |
+| `freiweitmitnihat.com/v` | `v.html` | `/vermietung?via=qr` | 22.12.2026 | **V**ermietungs-Service: Eigentümer lassen ihre Immobilie im Ausland an Feriengäste vermieten (erstmals im Video Zypern Paphos Aleks Bleck) |
 
 **Merkregel:** ein Kleinbuchstabe, und zwar der Anfangsbuchstabe des Ziels.
 
@@ -64,7 +65,7 @@ Deshalb wurde `/h` für die Hefte neu angelegt und die falsche Zeile korrigiert.
 
 ## Freie Buchstaben
 
-`a c d e f j m n q t u v x y z`
+`c d e f j m n q t u x y z`
 
 Vorgemerkt für wahrscheinliche Ziele, damit sie niemand anders belegt:
 

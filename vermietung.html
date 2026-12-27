@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wohnung im Ausland über Airbnb vermieten lassen · Freiweit</title>
+<meta name="description" content="Du hast eine Wohnung oder ein Haus im Ausland und willst an Feriengäste vermieten? Mein Team nimmt dir die Arbeit ab. Schick mir die Eckdaten, dann sprechen wir.">
+<link rel="canonical" href="https://freiweitmitnihat.com/vermietung">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freiweit mit Nihat">
+<meta property="og:title" content="Du hast eine Immobilie im Ausland? Wir kümmern uns um die Vermietung.">
+<meta property="og:description" content="Inserat, Gäste, Schlüssel, Reinigung. Schick mir die Eckdaten, dann sprechen wir in Ruhe darüber.">
+<meta property="og:url" content="https://freiweitmitnihat.com/vermietung">
+<meta property="og:image" content="https://freiweitmitnihat.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!--
+  Vermietungs-Service (Airbnb und aehnliche Portale), angelegt 22.12.2026, erstmals im Video Zypern Paphos Aleks Bleck.
+  Kurz-URL fuer QR-Codes: freiweitmitnihat.com/v  (v.html, Registry homepage/KURZ-URLS.md)
+  Versand: Web3Forms (js/w3f.js), dasselbe Postfach wie die anderen Formulare. Betreff beginnt mit [VERMIETUNG].
+  Parameter: via (qr|yt|pinned|web)
+  Keine Preise, keine Einnahmen, keine Referenzen nennen, solange Nihat sie nicht vorgibt.
+-->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1A1410;--ink-2:#4A4238;--terra:#A44A18;--terra-d:#8E3F13;--sand:#C8A97E;--paper:#FAF8F5;--paper-2:#F1ECE4;--line:rgba(26,20,16,.14);--weiss:#FFFFFF;--fehler:#A4161A}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;font-size:20px;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.kopf{border-bottom:1px solid var(--line);background:var(--paper)}
+.kopf-in{max-width:880px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo span{color:var(--terra)}
+.kopf a.zurueck{color:var(--ink-2);font-size:17px;text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}
+
+.hero{background:var(--ink);color:var(--weiss)}
+.hero-in{max-width:880px;margin:0 auto;padding:clamp(40px,7vw,72px) 20px clamp(36px,6vw,56px)}
+.kicker{font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(34px,5.4vw,56px);line-height:1.08;letter-spacing:-1px;margin-bottom:18px}
+.hero p{font-size:20px;color:rgba(255,255,255,.86);max-width:62ch}
+.hero .objekt-hinweis{margin-top:18px;font-size:18px;color:var(--weiss);border-left:3px solid var(--sand);padding-left:14px;display:none}
+
+.haupt{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,48px) 20px 72px}
+.fortschritt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.fortschritt .zahl{font-size:16px;font-weight:600;color:var(--terra);text-transform:uppercase;letter-spacing:.06em}
+.fortschritt .thema{font-size:16px;color:var(--ink-2)}
+.balken{height:8px;background:rgba(26,20,16,.1);border-radius:99px;overflow:hidden;margin-bottom:28px}
+.balken div{height:100%;width:0;background:var(--terra);border-radius:99px;transition:width .3s ease}
+
+.schritt{display:none}
+.schritt.aktiv{display:block}
+.frage{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(27px,3.6vw,38px);line-height:1.2;letter-spacing:-.5px;margin-bottom:8px}
+.hilfe{font-size:18px;color:var(--ink-2);margin-bottom:24px;max-width:64ch}
+.pflicht-marke{font-family:'Inter',-apple-system,sans-serif;letter-spacing:0;vertical-align:middle;font-size:16px;font-weight:600;color:var(--terra);margin-left:6px;white-space:nowrap}
+
+.wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wahl.breit{grid-template-columns:1fr}
+.wahl label{position:relative;display:flex;align-items:center;gap:14px;background:var(--weiss);border:2px solid var(--line);border-radius:12px;padding:14px 18px;min-height:64px;cursor:pointer;font-size:19px;line-height:1.4;transition:border-color .15s,background .15s}
+.wahl label:hover{border-color:var(--terra)}
+.wahl input{position:absolute;opacity:0;width:1px;height:1px}
+.wahl .marke{flex:none;width:28px;height:28px;border:2px solid rgba(26,20,16,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--weiss)}
+.wahl input[type=checkbox]+.marke{border-radius:7px}
+.wahl input:checked+.marke{background:var(--terra);border-color:var(--terra)}
+.wahl input:checked+.marke::after{content:"";width:9px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.wahl input:checked~.text{font-weight:600}
+.wahl label:has(input:checked){border-color:var(--terra);background:#FBF3EC}
+.wahl input:focus-visible+.marke{outline:3px solid var(--terra);outline-offset:3px}
+.wahl .klein{display:block;font-size:16px;font-weight:400;color:var(--ink-2)}
+.unterfrage{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.unterfrage .frage{font-size:clamp(23px,3vw,30px)}
+
+.feld{margin-bottom:20px}
+.feld>label,.feld>.titel{display:block;font-size:18px;font-weight:600;margin-bottom:8px}
+.feld input[type=text],.feld input[type=email],.feld input[type=tel],.feld textarea{width:100%;font:inherit;font-size:20px;color:var(--ink);background:var(--weiss);border:2px solid rgba(26,20,16,.3);border-radius:10px;padding:14px 16px;min-height:60px}
+.feld textarea{min-height:150px;resize:vertical;line-height:1.55}
+.feld input:focus,.feld textarea:focus{outline:3px solid var(--terra);outline-offset:1px;border-color:var(--terra)}
+.feld .notiz{font-size:16px;color:var(--ink-2);margin-top:6px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media (max-width:640px){.zwei{grid-template-columns:1fr}}
+.einwilligung{display:flex;gap:14px;align-items:flex-start;margin:8px 0 6px;cursor:pointer;font-size:17px;line-height:1.6;color:var(--ink-2)}
+.einwilligung input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--terra)}
+.einwilligung a{color:var(--terra)}
+
+.fehler{display:none;margin-top:16px;color:var(--fehler);font-size:18px;font-weight:600}
+.fehler.zeigen{display:block}
+.falschegruppe .frage{color:var(--fehler)}
+.falschegruppe .wahl label{border-color:var(--fehler)}
+.wahl.offen label{border-color:var(--fehler)}
+.fehler a{color:inherit}
+.feld.falsch input,.feld.falsch textarea{border-color:var(--fehler)}
+
+.knoepfe{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.knopf{font:inherit;font-size:19px;font-weight:600;border-radius:10px;padding:14px 28px;min-height:58px;cursor:pointer;border:2px solid transparent}
+.knopf.vor{background:var(--terra);color:#fff}
+.knopf.vor:hover{background:var(--terra-d)}
+.knopf.zur{background:none;border-color:rgba(26,20,16,.3);color:var(--ink)}
+.knopf.zur:hover{border-color:var(--ink)}
+.knopf:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.knopf[disabled]{opacity:.6;cursor:wait}
+
+.zusammenfassung{background:var(--paper-2);border-radius:12px;padding:20px 22px;margin-bottom:26px}
+.zusammenfassung h3{font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:10px}
+.zusammenfassung dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px;font-size:18px}
+.zusammenfassung dt{color:var(--ink-2)}
+.zusammenfassung dd{font-weight:600}
+@media (max-width:560px){.zusammenfassung dl{grid-template-columns:1fr}.zusammenfassung dd{margin-bottom:8px}}
+
+.fertig{display:none;text-align:left}
+.fertig.aktiv{display:block}
+.fertig h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,42px);line-height:1.15;margin-bottom:14px}
+.fertig p{max-width:64ch;margin-bottom:14px}
+.fertig ul{margin:0 0 20px 1.2em}
+.fertig a.knopf{display:inline-flex;align-items:center;text-decoration:none;margin:6px 10px 0 0}
+
+.rahmen{border-top:3px solid var(--ink);margin-top:56px;padding-top:26px}
+.rahmen h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.rahmen p{color:var(--ink-2);max-width:66ch;margin-bottom:12px;font-size:19px}
+
+.fuss{background:var(--ink);color:rgba(255,255,255,.8);font-size:17px}
+.fuss-in{max-width:880px;margin:0 auto;padding:28px 20px;display:flex;gap:20px;flex-wrap:wrap}
+.fuss a{color:rgba(255,255,255,.86);min-height:48px;display:inline-flex;align-items:center}
+
+/* Erklaerteil oben */
+.sprung{display:inline-flex;align-items:center;margin-top:26px;text-decoration:none}
+.info{max-width:880px;margin:0 auto;padding:clamp(32px,5vw,56px) 20px 0}
+.info section{border-top:3px solid var(--ink);padding:26px 0 40px}
+.info h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.2;letter-spacing:-.5px;margin-bottom:14px}
+.info p{max-width:66ch;margin-bottom:14px}
+.liste{list-style:none}
+.liste li{display:grid;grid-template-columns:5fr 8fr;gap:6px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.liste li:first-child{border-top:0}
+.liste b{font-size:21px;line-height:1.4}
+.liste span{color:var(--ink-2)}
+@media (max-width:640px){.liste li{grid-template-columns:1fr}}
+.ablauf{counter-reset:a;list-style:none}
+.ablauf li{counter-increment:a;display:grid;grid-template-columns:52px 1fr;padding:14px 0}
+.ablauf li::before{content:counter(a);font-family:'Playfair Display',Georgia,serif;font-size:34px;line-height:1.2;font-weight:700;color:var(--terra)}
+.ablauf b{display:block}
+#anfrage-start{scroll-margin-top:16px}
+.formkopf{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.2;margin-bottom:10px}
+.formtext{max-width:66ch;margin-bottom:30px;color:var(--ink-2)}
+</style>
+<script defer src="/js/stats.js"></script>
+  <script type="application/ld+json" data-quelle="seo-strukturdaten">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://freiweitmitnihat.com/vermietung.html",
+      "url": "https://freiweitmitnihat.com/vermietung.html",
+      "name": "Ferienwohnung im Ausland vermieten lassen: Airbnb-Service · Freiweit",
+      "description": "Du hast eine Wohnung oder ein Haus im Ausland und willst an Feriengäste vermieten? Mein Team nimmt dir die Arbeit ab. Schick mir die Eckdaten, dann sprechen wir.",
+      "inLanguage": "de-DE",
+      "isPartOf": {
+        "@id": "https://freiweitmitnihat.com/#website"
+      },
+      "publisher": {
+        "@id": "https://freiweitmitnihat.com/#organisation"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://freiweitmitnihat.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ferienwohnung im Ausland vermieten lassen: Airbnb-Service · Freiweit"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://freiweitmitnihat.com/#nihat",
+      "name": "Nihat Bucakli",
+      "url": "https://freiweitmitnihat.com/",
+      "jobTitle": "Journalist und Videoproduzent",
+      "description": "Seit 2018 unterwegs, 70 Laender. Berichtet ueber das Leben im Ausland mit echten Zahlen.",
+      "sameAs": [
+        "https://www.youtube.com/@FreiweitmitNihat",
+        "https://www.instagram.com/nihatbucakli/",
+        "https://www.instagram.com/freiweit.mit.nihat/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://freiweitmitnihat.com/#organisation",
+      "name": "Freiweit mit Nihat",
+      "url": "https://freiweitmitnihat.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://freiweitmitnihat.com/favicon-512.png"
+      },
+      "founder": {
+        "@id": "https://freiweitmitnihat.com/#nihat"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@FreiweitmitNihat",
+        "https://www.instagram.com/nihatbucakli/",
+        "https://www.instagram.com/freiweit.mit.nihat/"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="kopf"><div class="kopf-in">
+  <a class="logo" href="/">Freiweit <span>mit Nihat</span></a>
+  <a class="zurueck" href="/immobilien">Immobilien</a>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+  <div class="kicker">Für Eigentümer mit Immobilie im Ausland</div>
+  <h1>Du hast die Wohnung. Wir machen die Arbeit mit den Gästen.</h1>
+  <p>Eine Wohnung oder ein Haus an Feriengäste zu vermieten, zum Beispiel über Airbnb, klingt einfach. Dann klemmt der Schlüssel, die nächsten Gäste warten auf Antwort, und du sitzt in Deutschland, Österreich oder der Schweiz. Mein Team und ich nehmen dir diese Arbeit ab. Was an deinem Ort möglich ist, klären wir im Gespräch.</p>
+  <a class="knopf vor sprung" href="#anfrage-start">Immobilie eintragen</a>
+</div></section>
+
+<div class="info">
+  <section>
+    <h2>Was wir dir abnehmen können</h2>
+    <p>Du kannst alles abgeben oder nur einzelne Teile. Was davon an deinem Ort geht, klären wir im Gespräch.</p>
+    <ul class="liste">
+      <li><b>Inserat, Texte und Fotos</b><span>Deine Immobilie wird so gezeigt, wie sie ist. Gäste, die wissen, was sie erwartet, beschweren sich seltener.</span></li>
+      <li><b>Preise und Kalender</b><span>Preise nach Saison und Nachfrage, freie Tage im Blick, deine eigenen Aufenthalte bleiben gesperrt.</span></li>
+      <li><b>Nachrichten der Gäste</b><span>Fragen vor der Buchung, während des Aufenthalts und danach. Du musst nicht am Handy hängen.</span></li>
+      <li><b>Schlüssel, Ankunft und Abreise</b><span>Jemand kümmert sich darum, dass die Gäste reinkommen und die Wohnung danach geprüft wird.</span></li>
+      <li><b>Reinigung und Wäsche</b><span>Zwischen zwei Buchungen wird geputzt und frisch bezogen.</span></li>
+      <li><b>Reparaturen und Kontrolle</b><span>Wenn etwas kaputtgeht, wird es vor Ort organisiert. Vor größeren Ausgaben fragen wir dich.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>So läuft es ab</h2>
+    <ol class="ablauf">
+      <li><div><b>Du trägst die Eckdaten ein.</b>Ort, Objekt, wie es heute genutzt wird und was du abgeben willst. Das dauert wenige Minuten.</div></li>
+      <li><div><b>Ich sehe mir deine Anfrage an.</b>Ich lese sie selbst und prüfe, ob wir dir an diesem Ort helfen können. Wenn nicht, sage ich dir das ehrlich.</div></li>
+      <li><div><b>Wir sprechen miteinander.</b>Im Gespräch gehen wir die Einzelheiten durch, auch was es kostet und wer vor Ort was übernimmt.</div></li>
+      <li><div><b>Du entscheidest.</b>Mit der Anfrage gehst du keine Verpflichtung ein.</div></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Was du vorher wissen solltest</h2>
+    <p>Vermieten an Feriengäste ist nicht überall erlaubt. Je nach Land, Stadt und Gebäude kann eine Genehmigung oder Registrierung nötig sein, oder die Hausverwaltung untersagt es. Das gehört ganz an den Anfang, bevor ein Inserat online geht. Die rechtliche und steuerliche Prüfung macht ein Anwalt oder Steuerberater, nicht ich.</p>
+    <p>Ich verspreche dir auch keine Einnahmen. Wie gut eine Wohnung läuft, hängt von Lage, Saison und Zustand ab. Darüber reden wir offen, auch wenn das Ergebnis ist, dass sich eine normale Vermietung für dich mehr lohnt.</p>
+  </section>
+</div>
+
+<main class="haupt" id="anfrage-start">
+  <div id="formular">
+  <h2 class="formkopf">Trag deine Immobilie ein</h2>
+  <p class="formtext">Sechs kurze Schritte. Danach sehe ich mir alles an und melde mich bei dir. Wenn es passt, machen wir ein Gespräch aus.</p>
+  <form id="anfrage" novalidate>
+    <div class="fortschritt"><span class="zahl" id="fs-zahl"></span><span class="thema" id="fs-thema"></span></div>
+    <div class="balken" aria-hidden="true"><div id="fs-balken"></div></div>
+    <section class="schritt" data-thema="Ort">
+      <h2 class="frage">Wo steht deine Immobilie?<span class="pflicht-marke">Pflicht</span></h2>
+      <p class="hilfe">Land und Stadt reichen, die genaue Adresse brauche ich noch nicht.</p>
+      <div class="zwei">
+        <div class="feld"><label for="land">Land</label><input type="text" id="land" data-text="Land" autocomplete="off"></div>
+        <div class="feld"><label for="stadt">Stadt oder Gegend</label><input type="text" id="stadt" data-text="Stadt" autocomplete="off"></div>
+      </div>
+      <div class="unterfrage" data-pflicht="eigentum" role="group" aria-labelledby="fr-1"><h2 class="frage" id="fr-1">Wem gehört sie?<span class="pflicht-marke">Pflicht</span></h2><div class="wahl">
+        <label><input type="radio" name="eigentum" value="Mir, allein oder mit anderen"><span class="marke"></span><span class="text">Mir, allein oder mit anderen</span></label>
+        <label><input type="radio" name="eigentum" value="Jemandem aus meiner Familie"><span class="marke"></span><span class="text">Jemandem aus meiner Familie</span></label>
+        <label><input type="radio" name="eigentum" value="Einer Firma"><span class="marke"></span><span class="text">Einer Firma</span></label>
+        <label><input type="radio" name="eigentum" value="Ich kaufe sie gerade"><span class="marke"></span><span class="text">Ich kaufe sie gerade</span></label>
+      </div></div>
+    </section>
+
+    <section class="schritt" data-thema="Objekt" data-pflicht="art" role="group" aria-labelledby="fr-2">
+      <h2 class="frage" id="fr-2">Was möchtest du vermieten?<span class="pflicht-marke">Pflicht</span></h2>
+      <div class="wahl">
+        <label><input type="radio" name="art" value="Wohnung"><span class="marke"></span><span class="text">Wohnung</span></label>
+        <label><input type="radio" name="art" value="Haus"><span class="marke"></span><span class="text">Haus</span></label>
+        <label><input type="radio" name="art" value="Villa mit Pool"><span class="marke"></span><span class="text">Villa mit Pool</span></label>
+        <label><input type="radio" name="art" value="Mehrere Objekte"><span class="marke"></span><span class="text">Mehrere Objekte</span></label>
+      </div>
+      <div class="unterfrage" data-pflicht="zimmer" role="group" aria-labelledby="fr-3"><h2 class="frage" id="fr-3">Wie viele Schlafzimmer?<span class="pflicht-marke">Pflicht</span></h2><div class="wahl">
+        <label><input type="radio" name="zimmer" value="Studio"><span class="marke"></span><span class="text">Studio</span></label>
+        <label><input type="radio" name="zimmer" value="1 Schlafzimmer"><span class="marke"></span><span class="text">1 Schlafzimmer</span></label>
+        <label><input type="radio" name="zimmer" value="2 Schlafzimmer"><span class="marke"></span><span class="text">2 Schlafzimmer</span></label>
+        <label><input type="radio" name="zimmer" value="3 oder mehr"><span class="marke"></span><span class="text">3 oder mehr</span></label>
+        <label><input type="radio" name="zimmer" value="Verschieden, es sind mehrere Objekte"><span class="marke"></span><span class="text">Verschieden, es sind mehrere Objekte</span></label>
+      </div></div>
+      <div class="unterfrage" data-pflicht="moebel" role="group" aria-labelledby="fr-4"><h2 class="frage" id="fr-4">Wie ist sie eingerichtet?<span class="pflicht-marke">Pflicht</span></h2><div class="wahl">
+        <label><input type="radio" name="moebel" value="Komplett möbliert"><span class="marke"></span><span class="text">Komplett möbliert</span></label>
+        <label><input type="radio" name="moebel" value="Teilweise möbliert"><span class="marke"></span><span class="text">Teilweise möbliert</span></label>
+        <label><input type="radio" name="moebel" value="Leer"><span class="marke"></span><span class="text">Leer</span></label>
+        <label><input type="radio" name="moebel" value="Noch im Bau"><span class="marke"></span><span class="text">Noch im Bau</span></label>
+      </div></div>
+    </section>
+
+    <section class="schritt" data-thema="Stand heute" data-pflicht="stand" role="group" aria-labelledby="fr-5">
+      <h2 class="frage" id="fr-5">Was passiert gerade mit der Immobilie?<span class="pflicht-marke">Pflicht</span></h2>
+      <div class="wahl breit">
+        <label><input type="radio" name="stand" value="Ich vermiete sie schon an Feriengäste"><span class="marke"></span><span class="text">Ich vermiete sie schon an Feriengäste</span></label>
+        <label><input type="radio" name="stand" value="Sie ist langfristig vermietet"><span class="marke"></span><span class="text">Sie ist langfristig vermietet</span></label>
+        <label><input type="radio" name="stand" value="Sie steht leer"><span class="marke"></span><span class="text">Sie steht leer</span></label>
+        <label><input type="radio" name="stand" value="Ich nutze sie selbst"><span class="marke"></span><span class="text">Ich nutze sie selbst</span></label>
+        <label><input type="radio" name="stand" value="Sie ist noch im Bau oder im Kauf"><span class="marke"></span><span class="text">Sie ist noch im Bau oder im Kauf</span></label>
+      </div>
+      <div class="unterfrage"><div class="feld"><label for="link">Link zum Inserat oder zu Fotos (freiwillig)</label><input type="text" id="link" inputmode="url" autocomplete="off"></div></div>
+      <div class="unterfrage" data-pflicht="erlaubt" role="group" aria-labelledby="fr-6"><h2 class="frage" id="fr-6">Ist die Vermietung an Feriengäste dort erlaubt?<span class="pflicht-marke">Pflicht</span></h2><div class="wahl breit">
+        <label><input type="radio" name="erlaubt" value="Ja, das habe ich schriftlich"><span class="marke"></span><span class="text">Ja, das habe ich schriftlich</span></label>
+        <label><input type="radio" name="erlaubt" value="Ja, aber ich habe nichts Schriftliches"><span class="marke"></span><span class="text">Ja, aber ich habe nichts Schriftliches</span></label>
+        <label><input type="radio" name="erlaubt" value="Nein, dort ist es nicht erlaubt"><span class="marke"></span><span class="text">Nein, dort ist es nicht erlaubt</span></label>
+        <label><input type="radio" name="erlaubt" value="Das habe ich noch nicht geprüft"><span class="marke"></span><span class="text">Das habe ich noch nicht geprüft</span></label>
+      </div></div>
+    </section>
+
+    <section class="schritt" data-thema="Aufgaben" data-pflicht="aufgaben" role="group" aria-labelledby="fr-7">
+      <h2 class="frage" id="fr-7">Was sollen wir dir abnehmen?<span class="pflicht-marke">Pflicht</span></h2>
+      <p class="hilfe">Mehrere Antworten möglich.</p>
+      <div class="wahl">
+        <label><input type="checkbox" name="aufgaben" value="Alles, von Anfang bis Ende"><span class="marke"></span><span class="text">Alles, von Anfang bis Ende</span></label>
+        <label><input type="checkbox" name="aufgaben" value="Inserat, Texte und Fotos"><span class="marke"></span><span class="text">Inserat, Texte und Fotos</span></label>
+        <label><input type="checkbox" name="aufgaben" value="Preise und Kalender"><span class="marke"></span><span class="text">Preise und Kalender</span></label>
+        <label><input type="checkbox" name="aufgaben" value="Nachrichten der Gäste"><span class="marke"></span><span class="text">Nachrichten der Gäste</span></label>
+        <label><input type="checkbox" name="aufgaben" value="Schlüssel, Ankunft und Abreise"><span class="marke"></span><span class="text">Schlüssel, Ankunft und Abreise</span></label>
+        <label><input type="checkbox" name="aufgaben" value="Reinigung und Wäsche"><span class="marke"></span><span class="text">Reinigung und Wäsche</span></label>
+        <label><input type="checkbox" name="aufgaben" value="Reparaturen und Kontrolle vor Ort"><span class="marke"></span><span class="text">Reparaturen und Kontrolle vor Ort</span></label>
+      </div>
+    </section>
+
+    <section class="schritt" data-thema="Zeitraum" data-pflicht="start" role="group" aria-labelledby="fr-8">
+      <h2 class="frage" id="fr-8">Ab wann soll vermietet werden?<span class="pflicht-marke">Pflicht</span></h2>
+      <div class="wahl">
+        <label><input type="radio" name="start" value="Läuft schon, ihr sollt übernehmen"><span class="marke"></span><span class="text">Läuft schon, ihr sollt übernehmen</span></label>
+        <label><input type="radio" name="start" value="So bald wie möglich"><span class="marke"></span><span class="text">So bald wie möglich</span></label>
+        <label><input type="radio" name="start" value="In 1 bis 3 Monaten"><span class="marke"></span><span class="text">In 1 bis 3 Monaten</span></label>
+        <label><input type="radio" name="start" value="In 3 bis 6 Monaten"><span class="marke"></span><span class="text">In 3 bis 6 Monaten</span></label>
+        <label><input type="radio" name="start" value="In 6 bis 12 Monaten"><span class="marke"></span><span class="text">In 6 bis 12 Monaten</span></label>
+        <label><input type="radio" name="start" value="Weiß ich noch nicht"><span class="marke"></span><span class="text">Weiß ich noch nicht</span></label>
+      </div>
+      <div class="unterfrage" data-pflicht="selbst" role="group" aria-labelledby="fr-9"><h2 class="frage" id="fr-9">Willst du sie auch selbst nutzen?<span class="pflicht-marke">Pflicht</span></h2><div class="wahl breit">
+        <label><input type="radio" name="selbst" value="Nein, sie soll das ganze Jahr vermietet werden"><span class="marke"></span><span class="text">Nein, sie soll das ganze Jahr vermietet werden</span></label>
+        <label><input type="radio" name="selbst" value="Ja, ein paar Wochen im Jahr"><span class="marke"></span><span class="text">Ja, ein paar Wochen im Jahr</span></label>
+        <label><input type="radio" name="selbst" value="Ja, mehrere Monate im Jahr"><span class="marke"></span><span class="text">Ja, mehrere Monate im Jahr</span></label>
+      </div></div>
+    </section>
+
+    <section class="schritt" data-thema="Kontakt" id="schritt-kontakt">
+      <h2 class="frage">Wie erreiche ich dich?</h2>
+      <p class="hilfe">Prüf kurz deine Angaben. Dann noch Name und E-Mail, und ab damit.</p>
+      <div class="zusammenfassung"><h3>Deine Angaben</h3><dl id="zf-liste"></dl></div>
+      <div class="zwei">
+        <div class="feld" id="f-name"><label for="name">Name <span class="pflicht-marke">Pflicht</span></label><input type="text" id="name" autocomplete="name"></div>
+        <div class="feld" id="f-email"><label for="email">E-Mail <span class="pflicht-marke">Pflicht</span></label><input type="email" id="email" autocomplete="email" inputmode="email"></div>
+      </div>
+      <div class="feld" id="f-telefon"><label for="telefon">WhatsApp oder Telefon (freiwillig)</label><input type="tel" id="telefon" autocomplete="tel" inputmode="tel"><div class="notiz">Mit Ländervorwahl, zum Beispiel +49, +43 oder +41.</div></div>
+      <div class="feld" role="group" aria-labelledby="weg-titel"><div class="titel" id="weg-titel">Wie möchtest du sprechen? (freiwillig)</div><div class="wahl">
+        <label><input type="radio" name="weg" value="Telefon oder WhatsApp"><span class="marke"></span><span class="text">Telefon oder WhatsApp</span></label>
+        <label><input type="radio" name="weg" value="Videogespräch"><span class="marke"></span><span class="text">Videogespräch</span></label>
+        <label><input type="radio" name="weg" value="Erst per E-Mail"><span class="marke"></span><span class="text">Erst per E-Mail</span></label>
+      </div></div>
+      <div class="feld"><label for="nachricht">Was sollte ich noch wissen? (freiwillig)</label><textarea id="nachricht" placeholder="Zum Beispiel was bisher nicht gut lief, wer sich heute kümmert oder welche Fragen du hast."></textarea></div>
+      <label class="einwilligung"><input type="checkbox" id="ok"><span>Ich habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. Meine Angaben werden nur genutzt, um diese Anfrage zu bearbeiten und mit mir darüber zu sprechen. <span class="pflicht-marke">Pflicht</span></span></label>
+    </section>
+    <p class="fehler" id="fehler" role="alert"></p>
+    <div class="knoepfe">
+      <button type="button" class="knopf zur" id="zurueck">Zurück</button>
+      <button type="submit" class="knopf vor" id="weiter">Weiter</button>
+    </div>
+  </form>
+  </div>
+
+  <section class="fertig" id="fertig" aria-live="polite">
+    <div class="kicker" style="color:var(--terra)">Angekommen</div>
+    <h2>Danke, <span id="fertig-name"></span>. Deine Anfrage ist bei mir.</h2>
+    <p>Ich sehe sie mir an und melde mich bei dir. Leg dir bis dahin gern bereit, was du zur Immobilie hast, zum Beispiel Fotos, Grundriss und die Regeln der Hausverwaltung.</p>
+    <a class="knopf zur" href="/">Zur Startseite</a>
+  </section>
+
+  <section class="rahmen">
+    <h2>Gut zu wissen</h2>
+    <p>Deine Angaben landen bei mir. An Partner vor Ort gebe ich sie erst weiter, wenn wir gesprochen haben und du zugestimmt hast.</p>
+    <p>Dieser Service gehört zu Freiweit mit Nihat. Er ist kein Angebot von Airbnb und nicht mit Airbnb verbunden.</p>
+  </section>
+</main>
+
+<footer class="fuss"><div class="fuss-in">
+  <a href="/">Startseite</a><a href="/immobilien">Immobilien</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a>
+</div></footer>
+
+<script src="/js/w3f.js"></script>
+<script>
+(function(){
+  var via = (new URLSearchParams(location.search).get('via') || 'web').slice(0,20);
+  var $ = function(id){ return document.getElementById(id); };
+  function werte(n){ return Array.prototype.map.call(document.querySelectorAll('input[name="'+n+'"]:checked'), function(e){ return e.value; }); }
+  function txt(id){ return $(id).value.trim(); }
+  var schritte = document.querySelectorAll('.schritt'), nr = 0, fehler = $('fehler'), weiter = $('weiter'), zurueck = $('zurueck');
+
+  function melde(t){ fehler.textContent = t; fehler.classList.add('zeigen'); }
+  function zeige(i, springen){
+    nr = i;
+    schritte.forEach(function(s,k){ s.classList.toggle('aktiv', k === i); });
+    $('fs-zahl').textContent = 'Schritt ' + (i+1) + ' von ' + schritte.length;
+    $('fs-thema').textContent = schritte[i].dataset.thema;
+    $('fs-balken').style.width = Math.round((i+1)/schritte.length*100) + '%';
+    zurueck.style.visibility = i ? 'visible' : 'hidden';
+    weiter.textContent = i === schritte.length-1 ? 'Anfrage abschicken' : 'Weiter';
+    fehler.classList.remove('zeigen');
+    if (i === schritte.length-1) zusammenfassen();
+    if (springen) { var f = schritte[i].querySelector('.frage'); f.tabIndex = -1; f.focus({preventScroll:true}); f.style.outline = 'none'; }
+    if (springen) window.scrollTo(0, document.querySelector('.fortschritt').getBoundingClientRect().top + window.scrollY - 12);
+  }
+  function pruefen(s){
+    var gut = true;
+    s.querySelectorAll('input[data-text]').forEach(function(e){
+      var leer = !e.value.trim(); e.closest('.feld').classList.toggle('falsch', leer); if (leer) gut = false;
+    });
+    [s].concat(Array.prototype.slice.call(s.querySelectorAll('[data-pflicht]'))).forEach(function(e){
+      if (!e.dataset.pflicht) return;
+      var offen = !werte(e.dataset.pflicht).length; if (offen) gut = false;
+      var ziel = e.classList.contains('schritt') ? [e.querySelector('.frage'), e.querySelector('.wahl')] : [e];
+      if (ziel.length === 1) e.classList.toggle('falschegruppe', offen);
+      else { ziel[0].style.color = offen ? 'var(--fehler)' : ''; ziel[1].classList.toggle('offen', offen); }
+    });
+    if (!gut) { var erste = s.querySelector('.feld.falsch input, .wahl.offen input, .falschegruppe input'); if (erste) erste.focus(); }
+    return gut;
+  }
+  function angaben(){
+    return [
+      ['Ort', txt('stadt') + ', ' + txt('land')], ['Eigentum', werte('eigentum')], ['Objekt', werte('art')],
+      ['Schlafzimmer', werte('zimmer')], ['Einrichtung', werte('moebel')], ['Stand heute', werte('stand')],
+      ['Inserat oder Fotos', txt('link')], ['Ferienvermietung erlaubt', werte('erlaubt')], ['Aufgaben', werte('aufgaben').join('; ')],
+      ['Start', werte('start')], ['Eigennutzung', werte('selbst')]
+    ].map(function(p){ return [p[0], String(p[1]) || 'keine Angabe']; });
+  }
+  function zusammenfassen(){
+    var dl = $('zf-liste'); dl.innerHTML = '';
+    angaben().forEach(function(p){
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = p[0]; dd.textContent = p[1]; dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+  function absenden(){
+    var name = txt('name'), email = txt('email'), mailOk = isEmail(email), weg = werte('weg')[0] || 'keine Angabe', tel = txt('telefon');
+    $('f-name').classList.toggle('falsch', !name); $('f-email').classList.toggle('falsch', !mailOk); $('f-telefon').classList.toggle('falsch', weg === 'Telefon oder WhatsApp' && !tel);
+    if (!name || !mailOk) return melde('Bitte Name und eine gültige E-Mail-Adresse eintragen.');
+    if (weg === 'Telefon oder WhatsApp' && !tel) return melde('Für einen Anruf brauche ich noch deine Nummer.');
+    if (!$('ok').checked) return melde('Bitte setz noch den Haken bei der Datenschutzerklärung.');
+    var text = 'Vermietungs-Anfrage über die Website\nQuelle: ' + via + '\n\n'
+      + angaben().map(function(p){ return p[0] + ': ' + p[1]; }).join('\n')
+      + '\n\nName: ' + name + '\nE-Mail: ' + email + '\nWhatsApp/Telefon: ' + (tel || 'keine Angabe')
+      + '\nGespräch gewünscht per: ' + weg + '\n\nNachricht:\n' + (txt('nachricht') || 'keine');
+    fehler.classList.remove('zeigen');
+    weiter.disabled = zurueck.disabled = true; weiter.textContent = 'Wird gesendet …';
+    w3fSend({ subject: '[VERMIETUNG] ' + txt('stadt') + ', ' + txt('land') + ', ' + werte('art')[0] + ', ' + name, from_name: 'Freiweit Vermietungs-Service', name: name, email: email, replyto: email, message: text })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.success) throw new Error('nicht angenommen');
+        $('formular').style.display = 'none'; $('fertig-name').textContent = name; $('fertig').classList.add('aktiv');
+        $('fertig').scrollIntoView();
+      })
+      .catch(function(){
+        weiter.disabled = zurueck.disabled = false; weiter.textContent = 'Anfrage abschicken';
+        fehler.innerHTML = 'Das Senden hat gerade nicht geklappt. Versuch es bitte gleich noch einmal oder schreib mir direkt an <a href="mailto:freiweit.mit.nihat@gmail.com">freiweit.mit.nihat@gmail.com</a>.';
+        fehler.classList.add('zeigen');
+      });
+  }
+  $('anfrage').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (weiter.disabled) return;
+    if (nr === schritte.length-1) return absenden();
+    if (!pruefen(schritte[nr])) return melde('Bitte beantworte noch jede Frage mit „Pflicht“.');
+    zeige(nr+1, true);
+  });
+  zurueck.addEventListener('click', function(){ if (nr) zeige(nr-1, true); });
+  zeige(0, false);
+})();
+</script>
+</body>
+</html>
